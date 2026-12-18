@@ -1,6 +1,6 @@
 services:
 
-  db:
+  tododb:
     image: postgres:18
     environment:
       POSTGRES_USER: postgres
@@ -16,12 +16,12 @@ services:
   api:
     build: .
     environment:
-      DATABASE_URL: postgresql+psycopg://postgres:postgres@localhost:5432/postgres
+      DATABASE_URL: postgresql+psycopg://postgres:postgres@tododb:5432/postgres
       CORS_ORIGINS: '["http://localhost:3000"]'
     ports:
       - "8000:8000"
     depends_on:
-      db:
+      tododb:
         condition: service_healthy
 
 volumes:
